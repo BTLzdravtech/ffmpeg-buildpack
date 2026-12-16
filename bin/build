@@ -35,8 +35,7 @@ if [ -x "$ffmpeg_layer/bin/ffmpeg" ]; then
     topic "Reusing existing ffmpeg"
 else
     topic "Fetching ffmpeg"
-    curl "$ffmpeg_url" -L -o- \
-        | tar xJ --strip-components=1 -C "$ffmpeg_layer"
+    curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors "$ffmpeg_url" | tar xJ --strip-components=1 -C "$ffmpeg_layer"
 fi
 
 cat > "${layers_dir}/ffmpeg.toml" << EOF
